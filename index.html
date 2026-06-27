@@ -401,7 +401,7 @@
     <a href="architecture/index.html">Architecture</a>
     <a href="evidence/index.html">Evidence</a>
     <a href="about/index.html">About</a>
-    <a href="#contact" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'});" class="nav-contact">Contact</a>
+    <a href="#contact" onclick="event.preventDefault();var el=document.getElementById('contact');if(el){el.scrollIntoView({behavior:'smooth'});}" class="nav-contact">Contact</a>
   </nav>
 </header>
 
@@ -438,7 +438,7 @@
   </div>
 
   <div class="hero-actions">
-    <a href="#contact" class="btn-primary" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+    <a href="#contact" class="btn-primary" onclick="event.preventDefault();var el=document.getElementById('contact');if(el){el.scrollIntoView({behavior:'smooth'});}">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
       Get in Touch
     </a>
@@ -633,10 +633,20 @@
     i.setAttribute('aria-hidden','true');
     i.setAttribute('focusable','false');
   });
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
-  }, {threshold: 0.1});
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  (function() {
+    try {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+      }, {threshold: 0.1});
+      document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+    } catch (err) {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    }
+  })();
 </script>
 </body>
 </html>
