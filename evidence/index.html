@@ -8,54 +8,60 @@
 <title>Evidence Pack - MADADH</title>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-auto></script>
 <style>
   .evidence-intro { max-width: 700px; margin-bottom: 60px; }
-  .evidence-intro h2 { font-size: clamp(28px, 3.5vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
-  .evidence-intro h2 em { font-style: normal; color: var(--amber); }
+  /* .evidence-intro h2 now extends .section-heading from style.css */
+  .evidence-intro h2 { margin-bottom: 20px; }
   .evidence-intro p { font-size: 16px; color: var(--light); line-height: 1.7; margin-bottom: 12px; }
   .test-block { border: 1px solid var(--border); margin-bottom: 2px; }
   .test-header { display: grid; grid-template-columns: 80px 1fr auto; align-items: stretch; border-bottom: 1px solid var(--border); }
-  .test-id { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--amber); text-transform: uppercase; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--border); background: var(--off); padding: 16px 0; }
+  /* .test-id extends .mono-label .mono-label--amber from style.css */
+  .test-id { letter-spacing: 0.15em; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--border); background: var(--off); padding: 16px 0; }
   .test-title-block { padding: 16px 28px; display: flex; flex-direction: column; justify-content: center; }
   .test-name { font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: -0.01em; margin-bottom: 2px; }
-  .test-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  /* .test-sub extends .mono-label from style.css */
+  .test-sub { color: var(--muted); letter-spacing: 0.08em; }
   .test-status { display: flex; align-items: center; padding: 16px 24px; gap: 8px; border-left: 1px solid var(--border); }
   .pass-dot { width: 8px; height: 8px; border-radius: 50%; background: #2d8a4e; box-shadow: 0 0 8px rgba(45,138,78,0.8); flex-shrink: 0; }
-  .pass-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #2d8a4e; }
+  /* .pass-label extends .mono-label from style.css */
+  .pass-label { letter-spacing: 0.15em; color: #2d8a4e; }
   .test-body { padding: 24px 28px 24px calc(80px + 28px); background: var(--black); }
   .test-findings { display: flex; flex-direction: column; gap: 8px; }
   .finding { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--mid); line-height: 1.55; }
-  .finding-arrow { color: var(--amber); flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 1px; }
+  .finding-arrow { color: var(--amber); flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 1px; }  
   .test-meta { display: flex; gap: 32px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); flex-wrap: wrap; }
   .meta-item { display: flex; flex-direction: column; gap: 2px; }
-  .meta-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  /* .meta-label extends .mono-detail-label from style.css with --dim color */
+  .meta-label { color: var(--dim); }
   .meta-value { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--light); letter-spacing: 0.05em; }
-  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 60px; }
+  /* .summary-grid now extends .bordered-grid from style.css */
+  .summary-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 60px; }
   .summary-card { background: var(--black); padding: 32px 28px; text-align: center; }
   .summary-num { font-size: clamp(36px, 5vw, 56px); font-weight: 800; color: var(--amber); line-height: 1; margin-bottom: 8px; letter-spacing: -0.02em; }
-  .summary-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  /* .summary-label extends .mono-label from style.css */
+  .summary-label { letter-spacing: 0.15em; color: var(--muted); }
   .download-section { background: var(--off); }
   .download-block { border: 1px solid var(--border); background: var(--black); max-width: 800px; }
   .download-header { padding: 24px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   .download-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
   .download-desc { font-size: 13px; color: var(--mid); line-height: 1.55; }
-  .download-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--amber); color: var(--black); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 12px 20px; white-space: nowrap; transition: background 0.2s; flex-shrink: 0; }
-  .download-btn:hover { background: var(--amber2); }
+  /* .download-btn now in style.css */
   .download-hashes { padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; }
-  .hash-row { display: flex; flex-direction: column; gap: 4px; }
-  .hash-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
-  .hash-value { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--light); letter-spacing: 0.04em; word-break: break-all; line-height: 1.5; }
-  .hash-divider { height: 1px; background: var(--border); }
+  /* .hash-row, .hash-label, .hash-value, .hash-divider now in style.css */
   .verify-block { padding: 20px 28px; background: var(--off); border-top: 1px solid var(--border); }
-  .verify-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  /* .verify-label extends .mono-detail-label from style.css */
+  .verify-label { color: var(--muted); margin-bottom: 8px; }
   .verify-cmd { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber); background: var(--black); border: 1px solid var(--border); padding: 10px 14px; display: block; line-height: 1.6; }
   .statement-block { background: var(--off); border: 1px solid var(--border); padding: 40px; margin-top: 48px; max-width: 760px; }
-  .statement-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); margin-bottom: 20px; }
+  /* .statement-label extends .mono-detail-label from style.css */
+  .statement-label { margin-bottom: 20px; }
   .statement-text { font-size: 15px; color: var(--light); line-height: 1.75; margin-bottom: 16px; }
   .statement-sig { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
   .copyright-section { background: var(--off); }
   .copyright-block { border: 1px solid var(--border); padding: 36px 40px; max-width: 760px; background: var(--black); }
-  .copyright-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--amber); margin-bottom: 16px; }
+  /* .copyright-label extends .mono-detail-label from style.css */
+  .copyright-label { margin-bottom: 16px; }
   .copyright-text { font-size: 13px; color: var(--mid); line-height: 1.75; }
   .copyright-text strong { color: var(--light); }
   @media (max-width: 700px) {
@@ -67,16 +73,7 @@
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="../index.html">MADADH</a>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="../architecture/index.html">Architecture</a>
-    <a href="index.html" class="active">Evidence</a>
-    <a href="../about/index.html">About</a>
-    <a href="../index.html#contact" class="nav-contact">Contact</a>
-  </nav>
-</header>
+<!-- Header injected by site.js -->
 
 <div class="page-hero">
   <div class="page-hero-eyebrow">Evidence Pack</div>
@@ -96,7 +93,7 @@
 
 <section>
   <div class="section-label">Test Summary</div>
-  <div class="summary-grid reveal">
+  <div class="summary-grid bordered-grid reveal">
     <div class="summary-card"><div class="summary-num">17</div><div class="summary-label">Tests Run</div></div>
     <div class="summary-card"><div class="summary-num">17</div><div class="summary-label">Tests Passed</div></div>
     <div class="summary-card"><div class="summary-num">7hr</div><div class="summary-label">Soak Duration</div></div>
@@ -105,17 +102,17 @@
   </div>
 
   <div class="evidence-intro reveal">
-    <h2>Every test passed.<br><em>Every halt was correct.</em></h2>
+    <h2 class="section-heading">Every test passed.<br><em>Every halt was correct.</em></h2>
     <p>Across conformance, hardening, soak, and live hardware pull testing — MADADH produced zero fail-open events and zero false recoveries. Every halt condition triggered a deterministic halt. Every tamper condition correctly blocked execution.</p>
     <p>The 180KB memory drift across 7 hours is not accidental — it is a direct consequence of the architecture. MADADH runs fully offline with no cloud backing and no external memory management. The memory envelope is fixed at deployment. There is nowhere to hide a leak. The engine had to be engineered correctly, and the soak result proves it was.</p>
   </div>
 
   <div class="test-block reveal">
     <div class="test-header">
-      <div class="test-id">CONF</div>
+      <div class="test-id mono-label mono-label--amber">CONF</div>
       <div class="test-title-block">
         <div class="test-name">Conformance Run &mdash; Baseline Behaviour</div>
-        <div class="test-sub">5 Tests &mdash; Stack Lifecycle &mdash; 2026-02-06 UTC</div>
+        <div class="test-sub mono-label">5 Tests &mdash; Stack Lifecycle &mdash; 2026-02-06 UTC</div>
       </div>
       <div class="test-status"><span class="pass-dot"></span><span class="pass-label">5/5 Pass</span></div>
     </div>
@@ -137,10 +134,10 @@
 
   <div class="test-block reveal">
     <div class="test-header">
-      <div class="test-id">HARD</div>
+      <div class="test-id mono-label mono-label--amber">HARD</div>
       <div class="test-title-block">
         <div class="test-name">Hardening Run &mdash; Integrity Gate Enforcement</div>
-        <div class="test-sub">3 Tests &mdash; Fail-Closed Under Tamper &mdash; 2026-02-06 UTC</div>
+        <div class="test-sub mono-label">3 Tests &mdash; Fail-Closed Under Tamper &mdash; 2026-02-06 UTC</div>
       </div>
       <div class="test-status"><span class="pass-dot"></span><span class="pass-label">3/3 Pass</span></div>
     </div>
@@ -160,10 +157,10 @@
 
   <div class="test-block reveal">
     <div class="test-header">
-      <div class="test-id">PULL</div>
+      <div class="test-id mono-label mono-label--amber">PULL</div>
       <div class="test-title-block">
         <div class="test-name">Master Hotpull &mdash; Live USB Removal During Operation</div>
-        <div class="test-sub">Live Hardware Test &mdash; 2026-02-08T07:11 UTC</div>
+        <div class="test-sub mono-label">Live Hardware Test &mdash; 2026-02-08T07:11 UTC</div>
       </div>
       <div class="test-status"><span class="pass-dot"></span><span class="pass-label">Pass</span></div>
     </div>
@@ -187,10 +184,10 @@
 
   <div class="test-block reveal">
     <div class="test-header">
-      <div class="test-id">CLEAR</div>
+      <div class="test-id mono-label mono-label--amber">CLEAR</div>
       <div class="test-title-block">
         <div class="test-name">Clearance Latch Run &mdash; Dual-Token Recovery Ceremony</div>
-        <div class="test-sub">Halt Latch Control &mdash; Full Clearance Gate &mdash; 2026-04-18T22:18 UTC</div>
+        <div class="test-sub mono-label">Halt Latch Control &mdash; Full Clearance Gate &mdash; 2026-04-18T22:18 UTC</div>
       </div>
       <div class="test-status"><span class="pass-dot"></span><span class="pass-label">Pass</span></div>
     </div>
@@ -217,10 +214,10 @@
 
   <div class="test-block reveal">
     <div class="test-header">
-      <div class="test-id">CHAOS</div>
+      <div class="test-id mono-label mono-label--amber">CHAOS</div>
       <div class="test-title-block">
         <div class="test-name">Chaos Run &mdash; Fault Injection Under Live Operation</div>
-        <div class="test-sub">3 Cases &mdash; Suite A Unattended Non-Halting &mdash; 2026-03-28T14:18 UTC</div>
+        <div class="test-sub mono-label">3 Cases &mdash; Suite A Unattended Non-Halting &mdash; 2026-03-28T14:18 UTC</div>
       </div>
       <div class="test-status"><span class="pass-dot"></span><span class="pass-label">3/3 Pass</span></div>
     </div>
@@ -245,10 +242,10 @@
 
   <div class="test-block reveal">
     <div class="test-header">
-      <div class="test-id">SOAK</div>
+      <div class="test-id mono-label mono-label--amber">SOAK</div>
       <div class="test-title-block">
         <div class="test-name">Seven Hour Soak &mdash; Extended Runtime Stability</div>
-        <div class="test-sub">862 Evidence Files &mdash; 2026-02-13 to 2026-02-14 UTC</div>
+        <div class="test-sub mono-label">862 Evidence Files &mdash; 2026-02-13 to 2026-02-14 UTC</div>
       </div>
       <div class="test-status"><span class="pass-dot"></span><span class="pass-label">Pass</span></div>
     </div>
@@ -366,7 +363,7 @@
   </div>
 
   <div class="statement-block reveal">
-    <div class="statement-label">Machine-Generated Evidence Statement</div>
+    <div class="statement-label mono-detail-label">Machine-Generated Evidence Statement</div>
     <p class="statement-text">The evidence packs on this page were not written after the fact. They were produced by the MADADH engine itself during live test conditions. The watchdog supervisor, master probe, and snapshot scripts generated the log files, process listings, UTC timestamps, bus state captures, and memory samples in real time. No human authored these files. The engine recorded itself.</p>
     <p class="statement-text">This means the timestamps are machine-generated UTC, the process PIDs are real Windows process IDs captured at the moment of each test, the watchdog tail output reflects actual supervisory decisions made by the engine, and the memory samples reflect real Windows working set values taken at 5-minute intervals across the soak run. The SHA-256 hash chain covering every file in every pack is independently verifiable by anyone with basic tools.</p>
     <div class="statement-sig">Madadah Systems &nbsp;&mdash;&nbsp; ABN 44 103 797 283 &nbsp;&mdash;&nbsp; Terrigal NSW Australia &nbsp;&mdash;&nbsp; 2026</div>
@@ -376,7 +373,7 @@
 <section class="copyright-section">
   <div class="section-label">Intellectual Property</div>
   <div class="copyright-block reveal">
-    <div class="copyright-label">Copyright &amp; IP Notice</div>
+    <div class="copyright-label mono-detail-label">Copyright &amp; IP Notice</div>
     <p class="copyright-text">
       <strong>&copy; 2026 Madadah Systems. All rights reserved.</strong><br><br>
       The evidence packs, test methodology, system architecture, cryptographic design, and all technical concepts documented on this site are the original work and intellectual property of Madadah Systems (ABN 44 103 797 283).<br><br>
@@ -386,22 +383,6 @@
   </div>
 </section>
 
-<footer>
-  <span class="footer-brand">MADADH &mdash; Deterministic Fail-Closed Control</span>
-  <div class="footer-nav">
-    <a href="../index.html">Home</a>
-    <a href="../architecture/index.html">Architecture</a>
-    <a href="index.html">Evidence</a>
-    <a href="../about/index.html">About</a>
-  </div>
-  <span class="footer-right"><a href="mailto:contact@madadh.systems">contact@madadh.systems</a></span>
-</footer>
-
-<script>
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
-  }, {threshold: 0.1});
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
+<!-- Footer and IntersectionObserver injected by site.js -->
 </body>
 </html>

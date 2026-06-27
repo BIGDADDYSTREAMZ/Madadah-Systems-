@@ -338,6 +338,174 @@ footer {
   .footer-nav { flex-wrap: wrap; justify-content: center; }
 }
 
+/* ─── Shared Utility Classes ─── */
+
+/* Section heading: clamp(28px..48px), weight 800 */
+.section-heading {
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.section-heading em { font-style: normal; color: var(--amber); }
+
+/* Section body text */
+.section-body {
+  font-size: 15px;
+  color: var(--light);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* Two-column grid layout */
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .two-col-layout { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* 1px-gap bordered grid */
+.bordered-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+/* Card with hover highlight and animated top bar */
+.hover-card {
+  background: var(--black);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.hover-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.hover-card:hover { background: var(--off); }
+.hover-card:hover::before { transform: scaleX(1); }
+
+/* Monospace numbered label */
+.mono-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mono-label--dim { color: var(--dim); }
+.mono-label--amber { color: var(--amber); }
+
+/* Shared data table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+}
+
+.data-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  text-align: left;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--off);
+}
+
+.data-table td {
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--mid);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--off); }
+
+.data-table td:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--light);
+  white-space: nowrap;
+}
+
+/* Monospace small detail label */
+.mono-detail-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+/* Hover-highlight list item */
+.list-item-hover {
+  background: var(--black);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: background 0.2s;
+}
+
+.list-item-hover:hover { background: var(--off); }
+
+/* Check icon (shared SVG size) */
+.icon-sm {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.icon-sm--amber { color: var(--amber); }
+
+/* Download button */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--amber);
+  color: var(--black);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 20px;
+  white-space: nowrap;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.download-btn:hover { background: var(--amber2); }
+
+/* Hash / verification blocks */
+.hash-row { display: flex; flex-direction: column; gap: 4px; }
+.hash-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
+.hash-value { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--light); letter-spacing: 0.04em; word-break: break-all; line-height: 1.5; }
+.hash-divider { height: 1px; background: var(--border); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
