@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="description" content="MADADH Architecture - Four-role supervision model, cryptographic enforcement, USB hardware binding, and fail-closed halt latch design.">
 <title>Architecture - MADADH</title>
 <script>document.documentElement.classList.add('js');</script>
@@ -278,7 +281,7 @@
     </div>
     <div class="chain-step">
       <div class="chain-num">02</div>
-      <div class="chain-content"><strong>Certificate Enumeration</strong><span>PFX enumerated by SHA1 thumbprint <code>4859C5E9780B0D63951D01315E87B11EEEF8F016</code>. Root CA and code signing certs distinguished. Correct key extracted via CNG-native RSA path.</span></div>
+      <div class="chain-content"><strong>Certificate Enumeration</strong><span>PFX enumerated by SHA1 thumbprint. Root CA and code signing certs distinguished. Correct key extracted via CNG-native RSA path.</span></div>
     </div>
     <div class="chain-step">
       <div class="chain-num">03</div>
@@ -298,7 +301,7 @@
     </div>
     <div class="chain-step">
       <div class="chain-num">07</div>
-      <div class="chain-content"><strong>Clearance Binding</strong><span>Clearance USB verified by volume label MADADH_CLEAR, WMI serial <code>560570C138EE7078</code>, and volume serial <code>F2B9E36B</code>. Enrolled at <code>2026-03-08T05:27:01Z</code>. Cannot be substituted.</span></div>
+      <div class="chain-content"><strong>Clearance Binding</strong><span>Clearance USB verified by volume label, WMI serial binding, and volume serial. Enrolled with a fixed timestamp. Cannot be substituted.</span></div>
     </div>
   </div>
 </section>
