@@ -8,6 +8,7 @@
 <title>MADADH - Deterministic Fail-Closed Control</title>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="style.css">
+<script src="site.js" data-auto></script>
 <style>
   .hero {
     min-height: 100vh;
@@ -138,45 +139,13 @@
     max-width: 640px;
   }
 
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 48px;
-  }
+  /* .pillars-grid now extends .bordered-grid from style.css */
+  .pillars-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 48px; }
 
-  .pillar {
-    background: var(--black);
-    padding: 40px 36px;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.3s;
-  }
+  /* .pillar now extends .hover-card from style.css */
 
-  .pillar::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--amber);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-
-  .pillar:hover { background: var(--off); }
-  .pillar:hover::before { transform: scaleX(1); }
-
-  .pillar-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--dim);
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
+  /* .pillar-num now extends .mono-label .mono-label--dim from style.css */
+  .pillar-num { margin-bottom: 20px; }
 
   .pillar-title {
     font-size: 18px;
@@ -190,22 +159,10 @@
 
   .halt-section { background: var(--off); }
 
-  .halt-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
+  /* .halt-layout now extends .two-col-layout from style.css */
 
-  .halt-left h2 {
-    font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 28px;
-  }
-
-  .halt-left h2 em { font-style: normal; color: var(--amber); }
+  /* .halt-left h2 now extends .section-heading from style.css */
+  .halt-left h2 { margin-bottom: 28px; }
 
   .halt-left p {
     font-size: 15px;
@@ -240,93 +197,30 @@
 
   .verified-intro { max-width: 640px; margin-bottom: 48px; }
 
-  .verified-intro h2 {
-    font-size: clamp(28px, 3.5vw, 48px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
-  }
-
-  .verified-intro h2 em { font-style: normal; color: var(--amber); }
+  /* .verified-intro h2 now extends .section-heading from style.css */
+  .verified-intro h2 { margin-bottom: 20px; }
   .verified-intro p { font-size: 16px; color: var(--light); line-height: 1.65; }
 
-  .verified-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
+  /* .verified-grid now extends .bordered-grid from style.css */
+  .verified-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 
-  .verified-item {
-    background: var(--black);
-    padding: 28px 32px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    transition: background 0.2s;
-  }
+  /* .verified-item now extends .list-item-hover from style.css */
+  .verified-item { padding: 28px 32px; }
 
-  .verified-item:hover { background: var(--off); }
-
-  .check-icon {
-    width: 16px; height: 16px;
-    color: var(--amber);
-    flex-shrink: 0;
-    margin-top: 3px;
-  }
+  /* .check-icon now extends .icon-sm .icon-sm--amber from style.css */
 
   .verified-text { font-size: 14px; color: var(--mid); line-height: 1.6; }
   .verified-text strong { display: block; color: var(--white); font-weight: 600; margin-bottom: 4px; font-size: 14px; }
 
-  .roles-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-    margin-bottom: 48px;
-  }
+  /* .roles-header now extends .two-col-layout from style.css */
+  .roles-header { margin-bottom: 48px; }
+  /* .roles-header h2 now extends .section-heading from style.css */
+  /* .roles-header p now extends .section-body from style.css */
+  .roles-header p { margin-top: 12px; }
 
-  .roles-header h2 {
-    font-size: clamp(28px, 3.5vw, 48px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-
-  .roles-header h2 em { font-style: normal; color: var(--amber); }
-  .roles-header p { font-size: 15px; color: var(--light); line-height: 1.7; margin-top: 12px; }
-
-  .roles-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid var(--border);
-  }
-
-  .roles-table th {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--amber);
-    text-align: left;
-    padding: 16px 24px;
-    border-bottom: 1px solid var(--border);
-    background: var(--off);
-  }
-
-  .roles-table td {
-    padding: 20px 24px;
-    font-size: 14px;
-    color: var(--mid);
-    line-height: 1.6;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-
-  .roles-table tr:last-child td { border-bottom: none; }
-  .roles-table tr:hover td { background: var(--off); }
+  /* .roles-table now extends .data-table from style.css */
+  .roles-table th { padding: 16px 24px; }
+  .roles-table td { padding: 20px 24px; font-size: 14px; }
 
   .role-name {
     font-family: 'JetBrains Mono', monospace;
@@ -354,13 +248,8 @@
     margin-bottom: 32px;
   }
 
-  .cta-inner h2 {
-    font-size: clamp(32px, 4vw, 56px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 24px;
-  }
+  /* .cta-inner h2 extends .section-heading from style.css with larger clamp */
+  .cta-inner h2 { font-size: clamp(32px, 4vw, 56px); margin-bottom: 24px; }
 
   .cta-inner p {
     font-size: 16px;
@@ -383,8 +272,8 @@
   @media (max-width: 900px) {
     .hero { padding: 140px 24px 60px; }
     .hero-corner.tr, .hero-corner.br { display: none; }
-    .halt-layout { grid-template-columns: 1fr; gap: 48px; }
-    .roles-header { grid-template-columns: 1fr; gap: 24px; }
+    .halt-layout { gap: 48px; }
+    .roles-header { gap: 24px; }
     .roles-table { display: block; overflow-x: auto; }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .hero-actions a { justify-content: center; }
@@ -394,16 +283,7 @@
 </head>
 <body>
 
-<header>
-  <a class="logo" href="index.html" aria-label="MADADH home">MADADH</a>
-  <nav>
-    <a href="index.html" class="active">Home</a>
-    <a href="architecture/index.html">Architecture</a>
-    <a href="evidence/index.html">Evidence</a>
-    <a href="about/index.html">About</a>
-    <a href="#contact" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'});" class="nav-contact">Contact</a>
-  </nav>
-</header>
+<!-- Header injected by site.js -->
 
 <!-- HERO -->
 <section class="hero">
@@ -481,24 +361,24 @@
 <!-- FOUR PILLARS -->
 <section id="pillars">
   <div class="section-label">What It Removes</div>
-  <div class="pillars-grid reveal">
-    <div class="pillar">
-      <div class="pillar-num">01</div>
+  <div class="pillars-grid bordered-grid reveal">
+    <div class="pillar hover-card">
+      <div class="pillar-num mono-label mono-label--dim">01</div>
       <div class="pillar-title">Authority Ambiguity</div>
       <p class="pillar-body">Prevents a system from continuing because software assumes authority is still valid. Authority is continuously verified, not assumed.</p>
     </div>
-    <div class="pillar">
-      <div class="pillar-num">02</div>
+    <div class="pillar hover-card">
+      <div class="pillar-num mono-label mono-label--dim">02</div>
       <div class="pillar-title">Recovery Ambiguity</div>
       <p class="pillar-body">Prevents a system from resuming because a fault appears to have disappeared or a component has been reconnected. Recovery requires explicit validation.</p>
     </div>
-    <div class="pillar">
-      <div class="pillar-num">03</div>
+    <div class="pillar hover-card">
+      <div class="pillar-num mono-label mono-label--dim">03</div>
       <div class="pillar-title">State Ambiguity</div>
       <p class="pillar-body">Prevents a halted condition from being lost through reboot, restart, or process churn. The latch persists across all of these.</p>
     </div>
-    <div class="pillar">
-      <div class="pillar-num">04</div>
+    <div class="pillar hover-card">
+      <div class="pillar-num mono-label mono-label--dim">04</div>
       <div class="pillar-title">Operator Ambiguity</div>
       <p class="pillar-body">Removes dependence on memory, intent, or informal procedure as the basis for safe recovery. Recovery is explicit, ordered, and cryptographically bound.</p>
     </div>
@@ -508,9 +388,9 @@
 <!-- HALT MODEL -->
 <section class="halt-section" id="model">
   <div class="section-label">Recovery Sequence</div>
-  <div class="halt-layout">
+  <div class="halt-layout two-col-layout">
     <div class="halt-left reveal">
-      <h2>Stop. Stay stopped.<br><em>Prove you can restart.</em></h2>
+      <h2 class="section-heading">Stop. Stay stopped.<br><em>Prove you can restart.</em></h2>
       <p>Once a halt condition is entered, MADADH records and maintains a persistent latch state. That latch survives reboot, service restart, process churn, and reconnection of any device.</p>
       <p>Return to operation requires two separate physical tokens and cryptographically signed clearance data bound to the specific machine, the specific halt event, and the current recovery window. Nothing else will do.</p>
       <p style="color: var(--amber); font-size: 14px; font-weight: 600; margin-top: 24px;">The master authority token alone is not sufficient. Both tokens must be present.</p>
@@ -535,44 +415,44 @@
 <section id="verified">
   <div class="section-label">Verified Behavior</div>
   <div class="verified-intro reveal">
-    <h2>Not a claim.<br><em>A demonstrated result.</em></h2>
+    <h2 class="section-heading">Not a claim.<br><em>A demonstrated result.</em></h2>
     <p>MADADH has been tested end-to-end under live conditions including chaos testing and extended soak runs. The following behaviors have been observed and evidenced, not assumed.</p>
   </div>
-  <div class="verified-grid reveal">
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+  <div class="verified-grid bordered-grid reveal">
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Live authority pull halt</strong>Deterministic halt on live removal of master authority token during operation.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Latch persistence across reboot</strong>Halt state survives full system reboot. Restart remains blocked on return.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Dual-physical recovery end-to-end</strong>Full recovery sequence validated with both physical tokens and signed clearance.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Single-token restart denial</strong>Master authority token alone is insufficient. Restart correctly denied.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Replay attack resistance</strong>Previously valid authorization rejected under monotonic and temporal controls.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Integrity failure halt</strong>Deterministic halt on runtime integrity verification failure.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Chaos and soak testing</strong>System behavior confirmed stable under extended runtime stress and injected fault conditions.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Stale clearance rejection</strong>Expired or window-invalid clearance data correctly rejected. Restart denied.</div>
     </div>
-    <div class="verified-item">
-      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
+    <div class="verified-item list-item-hover">
+      <svg class="check-icon icon-sm icon-sm--amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
       <div class="verified-text"><strong>Portable deployment verified</strong>Engine operates correctly from external SSD across multiple host machines.</div>
     </div>
   </div>
@@ -584,11 +464,11 @@
 <!-- ROLES -->
 <section class="roles-section" id="roles">
   <div class="section-label">Supervision Architecture</div>
-  <div class="roles-header reveal">
-    <h2>Four-role local<br><em>supervision model.</em></h2>
-    <p>MADADH uses a local four-role architecture. State is exchanged through an atomic file-based bus. Supervisory logic is deterministic and locally self-contained. No remote orchestration. No cloud dependency. No ambiguity in decision flow.</p>
+  <div class="roles-header two-col-layout reveal">
+    <h2 class="section-heading">Four-role local<br><em>supervision model.</em></h2>
+    <p class="section-body">MADADH uses a local four-role architecture. State is exchanged through an atomic file-based bus. Supervisory logic is deterministic and locally self-contained. No remote orchestration. No cloud dependency. No ambiguity in decision flow.</p>
   </div>
-  <table class="roles-table reveal">
+  <table class="roles-table data-table reveal">
     <thead>
       <tr><th>Role</th><th>Function</th></tr>
     </thead>
@@ -608,7 +488,7 @@
 <section class="cta-section" id="contact">
   <div class="cta-inner reveal">
     <div class="cta-eyebrow">Contact</div>
-    <h2>If this is relevant<br>to what you protect</h2>
+    <h2 class="section-heading">If this is relevant<br>to what you protect</h2>
     <p>MADADH is built for environments where the critical question is not whether a system can keep running, but who is allowed to let it run again. If that is your problem, get in touch.</p>
     <a href="mailto:contact@madadh.systems" class="btn-primary">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
@@ -617,26 +497,6 @@
   </div>
 </section>
 
-<footer>
-  <span class="footer-brand">MADADH &mdash; Deterministic Fail-Closed Control</span>
-  <div class="footer-nav">
-    <a href="index.html">Home</a>
-    <a href="architecture/index.html">Architecture</a>
-    <a href="evidence/index.html">Evidence</a>
-    <a href="about/index.html">About</a>
-  </div>
-  <span class="footer-right"><a href="mailto:contact@madadh.systems">contact@madadh.systems</a></span>
-</footer>
-
-<script>
-  document.querySelectorAll('.verified-item svg, .cta-section svg').forEach(i => {
-    i.setAttribute('aria-hidden','true');
-    i.setAttribute('focusable','false');
-  });
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
-  }, {threshold: 0.1});
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
+<!-- Footer and IntersectionObserver injected by site.js -->
 </body>
 </html>
