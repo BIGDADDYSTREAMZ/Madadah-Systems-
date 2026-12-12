@@ -4,8 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="MADADH - Deterministic fail-closed hardware security supervisor for Windows. Portable, offline, physical USB authority. No software override.">
-<title>MADADH - Deterministic Fail-Closed Control</title>
+<meta name="description" content="MADADH prevents compromised or untrusted critical systems from continuing or restarting without authorised recovery, while producing verifiable evidence. Deterministic, persistent fail-closed control for segmented and air-gapped defence and sovereign systems. 17/17 tests passed, 0 fail-open events.">
+<link rel="canonical" href="https://madadh.systems/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MADADH — Deterministic Fail-Closed Control for Defence &amp; Sovereign Critical Systems">
+<meta property="og:description" content="Prevents compromised or untrusted critical systems from continuing or restarting without authorised recovery. 17/17 tests passed, 7-hour soak, 0 fail-open events. Hash-sealed evidence packs available to verify.">
+<meta property="og:url" content="https://madadh.systems/">
+<meta name="twitter:card" content="summary_large_image">
+<title>MADADH — Deterministic Fail-Closed Control for Defence &amp; Sovereign Critical Systems</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MADADH","applicationCategory":"SecurityApplication","operatingSystem":"Windows","description":"Deterministic maintenance-control and recovery-assurance layer for segmented and air-gapped defence and sovereign critical systems. Enforces a persistent fail-closed state when integrity, authority or system-health conditions cannot be trusted, and prevents resumption until authorised physical and cryptographic clearance is completed.","url":"https://madadh.systems/","author":{"@type":"Organization","name":"Madadah Systems","address":{"@type":"PostalAddress","addressLocality":"Terrigal","addressRegion":"NSW","addressCountry":"AU"}},"offers":{"@type":"Offer","description":"Fixed-scope paid technical pilot — one isolated application or simulated operational subsystem"}}</script>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -408,12 +415,12 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-grid-line"></div>
-  <div class="hero-corner tl">MADADH-CAP-01 &nbsp;/&nbsp; v1.0</div>
+  <div class="hero-corner tl">MADADH-CAP-01 &nbsp;/&nbsp; v7.1</div>
   <div class="hero-corner tr">Controlled External Use</div>
   <div class="hero-corner bl">madadh.systems</div>
   <div class="hero-corner br">Fail-Closed | Portable | Local | Deterministic</div>
 
-  <div class="hero-eyebrow">Deterministic Fail-Closed Control System</div>
+  <div class="hero-eyebrow">Deterministic maintenance-control &amp; recovery-assurance — Defence &amp; sovereign critical systems</div>
 
   <h1 class="hero-title">
     When trust<br>breaks,<br><em>it stops.</em>
@@ -422,9 +429,17 @@
   <div class="hero-rule"></div>
 
   <p class="hero-sub">
-    MADADH enforces a single hard rule: when authority or integrity fails, the protected runtime
+    MADADH prevents compromised or untrusted critical systems from continuing or restarting
+    without authorised recovery, while producing verifiable evidence of the incident, halt and clearance process.
+  </p>
+  <p class="hero-sub" style="margin-top:12px;">
+    It enforces a single hard rule: when authority or integrity fails, the protected runtime
     <strong>halts deterministically</strong>. It stays halted. It does not resume until the correct
     physical authorities and cryptographic validation are present.
+  </p>
+  <p class="hero-sub" style="margin-top:12px; font-size:15px;">
+    For segmented and air-gapped systems. <strong>17/17 tests passed. 0 fail-open events.</strong>
+    <a href="evidence/index.html" style="color:var(--amber);">See the evidence &rarr;</a>
   </p>
 
   <div class="hero-tags">
@@ -442,9 +457,12 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
       Get in Touch
     </a>
-    <a href="evidence/index.html" class="btn-secondary">
+    <a href="evidence/index.html" class="btn-primary">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20,6 9,17 4,12"/></svg>
-      View Evidence Pack
+      View Evidence — 17/17 Passed
+    </a>
+    <a href="#pilot" class="btn-secondary">
+      Request a Paid Pilot
     </a>
   </div>
 </section>
@@ -458,6 +476,70 @@
   <div class="status-item"><span class="status-dot amber"></span> Chaos and Soak Testing Passed</div>
   <div class="status-item"><span class="status-dot"></span> Portable — Runs from External SSD</div>
 </div>
+
+
+<!-- EVIDENCE AT A GLANCE — added in fix: proof was buried on Evidence page -->
+<section id="evidence-glance" style="background:var(--black);">
+  <div class="section-label">Evidence at a glance</div>
+  <div class="verified-intro reveal">
+    <h2>17 / 17 passed.<br><em>0 fail-open events.</em></h2>
+    <p>Machine-generated, hash-sealed, verifiable. Download it, verify the SHA-256 hash, and inspect every file independently. No trust required.</p>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar"><div class="pillar-num">17 / 17</div><div class="pillar-title">Tests passed</div><p class="pillar-body">Conformance 5/5, Hardening 3/3, Master Hotpull, Clearance Latch, Chaos 3/3, 7-hour Soak.</p></div>
+    <div class="pillar"><div class="pillar-num">7 hr</div><div class="pillar-title">Soak run</div><p class="pillar-body">862 evidence files, 86 memory samples. 180KB memory drift over 7 hours. No leak observed.</p></div>
+    <div class="pillar"><div class="pillar-num">0</div><div class="pillar-title">Fail-open events</div><p class="pillar-body">Every halt condition triggered a deterministic halt. Every tamper condition correctly blocked execution.</p></div>
+    <div class="pillar"><div class="pillar-num">3 packs</div><div class="pillar-title">Downloadable proof</div><p class="pillar-body">Proof Pack (952 KB), Chaos Run (55 KB), Clearance Latch Run (40 KB) — all SHA-256 sealed, on the Evidence page.</p></div>
+  </div>
+  <div style="margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;">
+    <a href="evidence/proof_pack.zip" class="btn-primary" download>Download Proof Pack — 952 KB</a>
+    <a href="evidence/CHAOS_RUN_20260328_141801Z.zip" class="btn-secondary" download>Chaos Pack</a>
+    <a href="evidence/CLEARANCE_LATCH_RUN_20260418_221837Z.zip" class="btn-secondary" download>Clearance Pack</a>
+    <a href="evidence/index.html" class="btn-secondary">Full Evidence &amp; Hashes &rarr;</a>
+  </div>
+  <p style="margin-top:20px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mid); line-height:1.6; word-break:break-all;">Proof Pack SHA-256: C3471C95D956442E0B7AFE536BA736897B5D86D9B8B5306F772DEBCBD7AF0044<br>Verify: (Get-FileHash -Algorithm SHA256 -LiteralPath .\proof_pack.zip).Hash</p>
+</section>
+
+<!-- WHO IT'S FOR — Master Plan §1 -->
+<section id="who" style="background:var(--off);">
+  <div class="section-label">Who it is for</div>
+  <div class="roles-header reveal">
+    <h2>Defence &amp; sovereign<br><em>critical systems first.</em></h2>
+    <p>MADADH is a maintenance-control and recovery-assurance layer for isolated, segmented and air-gapped operational environments — not broad cybersecurity. It fits where continued operation under broken trust is unacceptable.</p>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar"><div class="pillar-num">Buyer</div><div class="pillar-title">System assurance manager</div><p class="pillar-body">Needs verifiable evidence of the incident, halt and clearance process — for technical review and audit.</p></div>
+    <div class="pillar"><div class="pillar-num">Buyer</div><div class="pillar-title">Chief engineer / engineering authority</div><p class="pillar-body">Needs deterministic, repeatable behaviour — not degraded mode, not assumed authority.</p></div>
+    <div class="pillar"><div class="pillar-num">Buyer</div><div class="pillar-title">OT / platform security lead</div><p class="pillar-body">Needs prevention of uncontrolled operation and unauthorised restart in segmented systems.</p></div>
+    <div class="pillar"><div class="pillar-num">Buyer</div><div class="pillar-title">Maintenance authority &amp; integrators</div><p class="pillar-body">Needs deliberate, attributable recovery — two physical tokens plus signed cryptographic clearance.</p></div>
+  </div>
+</section>
+
+<!-- PAID PILOT — Master Plan §2 / §6 -->
+<section id="pilot" class="halt-section">
+  <div class="section-label">Fixed-scope paid pilot</div>
+  <div class="halt-layout">
+    <div class="halt-left reveal">
+      <h2>One isolated system.<br><em>Proven, then expanded.</em></h2>
+      <p>A fixed-scope paid technical pilot demonstrating controlled halt, persistent incident state, authorised recovery and verifiable evidence — around one agreed isolated application or simulated operational subsystem.</p>
+      <p>No production-wide deployment. No safety certification claim. No cloud dependence. No remote bypass. No source-code transfer in the pilot.</p>
+      <p style="color: var(--amber); font-size: 14px; font-weight: 600; margin-top: 24px;">Expansion only after pilot acceptance.</p>
+    </div>
+    <div class="halt-right reveal">
+      <div class="halt-sequence">
+        <div class="halt-step"><span class="step-num">01</span><span class="step-text"><strong>Integrity file modified</strong> — detected, halted, latch preserved.</span></div>
+        <div class="halt-step"><span class="step-num">02</span><span class="step-text"><strong>Authority device missing / invalid</strong> — halted, restart blocked.</span></div>
+        <div class="halt-step"><span class="step-num">03</span><span class="step-text"><strong>Heartbeat / health probe fails</strong> — deterministic halt.</span></div>
+        <div class="halt-step"><span class="step-num">04</span><span class="step-text"><strong>Unauthorised restart attempted</strong> — refused. Software-only recovery refused.</span></div>
+        <div class="halt-step"><span class="step-num">05</span><span class="step-text"><strong>Stale / replayed clearance</strong> — rejected at every gate.</span></div>
+        <div class="halt-step"><span class="step-num">06</span><span class="step-text"><strong>Valid signed two-key clearance</strong> — only then, resume. Evidence pack produced.</span></div>
+      </div>
+      <div style="margin-top:32px;">
+        <a href="mailto:contact@madadh.systems?subject=MADADH%20Paid%20Pilot%20—%20Request%20for%20Scope" class="btn-primary">Request Pilot Scope</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- PRINCIPLE -->
 <section class="principle-section" id="principle">
@@ -610,6 +692,7 @@
     <div class="cta-eyebrow">Contact</div>
     <h2>If this is relevant<br>to what you protect</h2>
     <p>MADADH is built for environments where the critical question is not whether a system can keep running, but who is allowed to let it run again. If that is your problem, get in touch.</p>
+    <p style="font-size:13px; color:var(--mid);">We do not claim certification, guaranteed safety, or compliance with a named standard unless formally established. What we claim is demonstrated, hash-verifiable behaviour — see the Evidence page.</p>
     <a href="mailto:contact@madadh.systems" class="btn-primary">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
       contact@madadh.systems
