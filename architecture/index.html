@@ -258,7 +258,7 @@
           <tr><td>Halt latch</td><td>Written to Master USB — persists across reboot</td></tr>
           <tr><td>Log events</td><td>Structured, timestamped, UTC — watchdog.log</td></tr>
           <tr><td>Halt verification</td><td>HALT_STOP_PHASE_VERIFIED + HALT_LATCH_PERSIST_VERIFIED required before SECURITY_HALT_COMPLETE</td></tr>
-          <tr><td>Portable root</td><td>E:\BRAIN (test) — external SSD (production)</td></tr>
+          <tr><td>Portable root</td><td>External SSD (portable root)</td></tr>
         </tbody>
       </table>
     </div>
@@ -278,7 +278,7 @@
     </div>
     <div class="chain-step">
       <div class="chain-num">02</div>
-      <div class="chain-content"><strong>Certificate Enumeration</strong><span>PFX enumerated by SHA1 thumbprint <code>4859C5E9780B0D63951D01315E87B11EEEF8F016</code>. Root CA and code signing certs distinguished. Correct key extracted via CNG-native RSA path.</span></div>
+      <div class="chain-content"><strong>Certificate Enumeration</strong><span>PFX enumerated by enrolled certificate thumbprint. Root CA and code signing certs distinguished. Correct key extracted via CNG-native RSA path.</span></div>
     </div>
     <div class="chain-step">
       <div class="chain-num">03</div>
@@ -298,7 +298,7 @@
     </div>
     <div class="chain-step">
       <div class="chain-num">07</div>
-      <div class="chain-content"><strong>Clearance Binding</strong><span>Clearance USB verified by volume label MADADH_CLEAR, WMI serial <code>560570C138EE7078</code>, and volume serial <code>F2B9E36B</code>. Enrolled at <code>2026-03-08T05:27:01Z</code>. Cannot be substituted.</span></div>
+      <div class="chain-content"><strong>Clearance Binding</strong><span>Clearance USB verified by volume label and enrolled hardware binding. Cannot be substituted.</span></div>
     </div>
   </div>
 </section>
@@ -322,7 +322,7 @@
           <tr><td>halt_reason</td><td>Enumerated cause — authority failure, integrity failure, health failure.</td></tr>
           <tr><td>manifest_sha256</td><td>SHA-256 of the 10-file manifest at halt time. Persisted for signing station use.</td></tr>
           <tr><td>instance_id</td><td>Machine-bound UUID. Clearance must match this instance.</td></tr>
-          <tr><td>latch path</td><td>D:\madadh_master\halt.latch — Master USB only.</td></tr>
+          <tr><td>latch location</td><td>Master USB only.</td></tr>
         </tbody>
       </table>
     </div>
@@ -343,14 +343,14 @@
       <table class="spec-table">
         <thead><tr><th>Component</th><th>Location</th></tr></thead>
         <tbody>
-          <tr><td>Engine root</td><td>External SSD — E:\BRAIN (test) / production SSD</td></tr>
-          <tr><td>Watchdog</td><td>E:\BRAIN\watchdog\watchdog.ps1</td></tr>
-          <tr><td>Role scripts</td><td>E:\BRAIN\sentinel\ and E:\BRAIN\roles\</td></tr>
-          <tr><td>Bus / IPC</td><td>E:\BRAIN\bus\ — atomic JSON files</td></tr>
-          <tr><td>Logs</td><td>E:\BRAIN\logs\watchdog.log</td></tr>
-          <tr><td>Master authority</td><td>D:\ — Master USB (volume label: MASTER)</td></tr>
-          <tr><td>Halt latch</td><td>D:\madadh_master\halt.latch</td></tr>
-          <tr><td>Clearance token</td><td>F:\ — Clearance USB (volume label: MADADH_CLEAR)</td></tr>
+          <tr><td>Engine root</td><td>External SSD (portable root)</td></tr>
+          <tr><td>Watchdog</td><td>Portable root — supervisor script</td></tr>
+          <tr><td>Role scripts</td><td>Portable root — sentinel and role scripts</td></tr>
+          <tr><td>Bus / IPC</td><td>Portable root — atomic JSON files</td></tr>
+          <tr><td>Logs</td><td>Portable root — watchdog log</td></tr>
+          <tr><td>Master authority</td><td>Master USB</td></tr>
+          <tr><td>Halt latch</td><td>Master USB</td></tr>
+          <tr><td>Clearance token</td><td>Clearance USB</td></tr>
         </tbody>
       </table>
     </div>
